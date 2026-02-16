@@ -1,0 +1,31 @@
+{
+  "name": "@naira-agent/cli",
+  "version": "1.0.0",
+  "description": "Terminal client for NairaAgent system",
+  "main": "dist/index.js",
+  "bin": {
+    "naira-agent": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run --config vitest.config.ts",
+    "lint": "echo \"Error: no lint specified\" && exit 0",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "conf": "^11.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.2.2",
+    "vitest": "^2.1.8"
+  }
+}
