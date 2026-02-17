@@ -3,10 +3,9 @@ import config from './config';
 
 const api = axios.create({
     baseURL: config.get('serverUrl') as string,
-    timeout: 30_000, // 30-second timeout to prevent indefinite hangs
+    timeout: 30_000,
 });
 
-/** Track requests that have already been retried to avoid infinite loops */
 const retriedRequests = new WeakSet<object>();
 
 api.interceptors.request.use((req) => {
@@ -28,7 +27,6 @@ api.interceptors.response.use(
     async (error) => {
         const originalRequest: InternalAxiosRequestConfig | undefined = error.config;
 
-        // Some axios/network errors may not include request config.
         if (!originalRequest) {
             return Promise.reject(error);
         }
@@ -67,7 +65,6 @@ api.interceptors.response.use(
                     originalRequest.headers.Authorization = `Bearer ${nextAccessToken}`;
                     return api(originalRequest);
                 } catch (refreshError: unknown) {
-                    // Refresh token failed, clear session
                     config.delete('accessToken');
                     config.delete('refreshToken');
                     config.delete('user');

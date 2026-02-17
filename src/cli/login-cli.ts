@@ -53,7 +53,6 @@ export class LoginCommand {
             const poll = setInterval(async () => {
                 attempts++;
 
-                // Enforce polling limits
                 if (attempts > MAX_POLL_ATTEMPTS || (Date.now() - startTime) > MAX_POLL_DURATION_MS) {
                     clearInterval(poll);
                     defaultRuntime.error('Login timed out. Please try again.');

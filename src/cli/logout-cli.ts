@@ -18,14 +18,12 @@ export class LogoutCommand {
         try {
             const refreshToken = config.get('refreshToken');
 
-            // Attempt to notify server for blacklisting
             await api.post('/auth/logout', {
                 refresh_token: refreshToken
             }).catch(() => {
                 defaultRuntime.warn('Could not notify server. Token may still be valid server-side.');
             });
 
-            // Always clear local session (including deviceId for rotation)
             config.delete('accessToken');
             config.delete('refreshToken');
             config.delete('user');
