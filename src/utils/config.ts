@@ -6,7 +6,7 @@ import Conf from 'conf';
 const schema = {
     serverUrl: {
         type: 'string',
-        default: 'http://localhost:3000/api',
+        default: 'https://api-naira.usebuildera.com/api',
     },
     accessToken: {
         type: 'string',
